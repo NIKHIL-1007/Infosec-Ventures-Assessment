@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Eid Flight Offer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern CSS Variables for a Luxury Theme */
+        :root {
+            --bg-deep: #0a0f18;
+            --card-bg: rgba(17, 25, 40, 0.75);
+            --gold-light: #fceabb;
+            --gold-main: #f8b500;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --glow: rgba(248, 181, 0, 0.3);
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--bg-deep); 
+            margin: 0; 
+            padding: 20px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Night Sky Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 15% 50%, rgba(248, 181, 0, 0.08), transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(252, 234, 187, 0.05), transparent 50%);
+            z-index: -1;
+            animation: breathe 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Main Glassmorphism Card */
+        .promo-wrapper { 
+            max-width: 650px; 
+            width: 100%;
+            background: var(--card-bg); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 2px solid var(--gold-main);
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(248, 181, 0, 0.1); 
+            
+            /* Entry Animation */
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            animation: cinematicEntry 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes cinematicEntry {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Cinematic Hero Image */
+        .image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* Gradient overlay to blend image into the dark card */
+        .image-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 150px;
+            background: linear-gradient(to bottom, transparent, rgba(17, 25, 40, 0.75) 50%, var(--card-bg));
+            z-index: 2;
+        }
+
+        .promo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Ken Burns Panning Effect */
+            animation: kenBurns 20s ease-in-out infinite alternate; 
+            transform-origin: center;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1.05) translate(0, 0); }
+            100% { transform: scale(1.2) translate(-2%, -2%); }
+        }
+
+        /* Header layered over the image */
+        .promo-header { 
+            position: absolute; 
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center; 
+            z-index: 3;
+            /* Staggered text fade */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUpText 0.8s 0.6s forwards;
+        }
+
+        .promo-header h1 { 
+            margin: 0; 
+            font-size: 32px; 
+            font-weight: 800;
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            background: linear-gradient(to right, var(--gold-light), var(--gold-main));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.8);
+        }
+
+        /* Content Styling & Staggered Animations */
+        .promo-content { 
+            padding: 10px 40px 40px 40px; 
+            color: var(--text-muted); 
+            line-height: 1.7; 
+            font-size: 16px;
+        }
+
+        .promo-content p {
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeUpText 0.8s forwards;
+        }
+
+        .promo-content p:nth-child(1) { animation-delay: 0.8s; }
+        .promo-content p:nth-child(2) { animation-delay: 1.0s; }
+        .promo-content p:nth-child(3) { animation-delay: 1.2s; }
+
+        .promo-content strong { color: var(--text-main); font-weight: 600; }
+        .gold-text { color: var(--gold-main); font-weight: 800; font-size: 1.1em; }
+        
+        /* 3D Highlight Box */
+        .highlight-box { 
+            background: rgba(255, 255, 255, 0.03); 
+            border-left: 4px solid var(--gold-main); 
+            border-radius: 0 12px 12px 0;
+            padding: 25px; 
+            margin: 30px 0; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInRight 0.8s 1.4s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(248, 181, 0, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .highlight-box:hover {
+            transform: translateX(10px) scale(1.02);
+            background: rgba(248, 181, 0, 0.05);
+            box-shadow: -8px 8px 20px rgba(0,0,0,0.4), 0 0 15px var(--glow);
+        }
+
+        .highlight-box:hover::before {
+            transform: translateX(100%);
+        }
+
+        .highlight-box h3 { margin-top: 0; color: var(--gold-light); font-size: 20px;}
+        .highlight-box ul { margin: 0; padding-left: 20px; }
+        .highlight-box li { margin-bottom: 12px; }
+        
+        /* High-End Interactive Button */
+        .btn-container {
+            text-align: center;
+            opacity: 0;
+            animation: fadeUpText 0.8s 1.6s forwards;
+        }
+
+        .btn { 
+            position: relative;
+            display: inline-block; 
+            width: 100%; 
+            max-width: 300px; 
+            margin: 20px auto 0; 
+            background: linear-gradient(135deg, var(--gold-main), #d48a00);
+            color: #000; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 18px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 800; 
+            font-size: 15px; 
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 15px var(--glow);
+        }
+
+        /* Sweeping Shine Animation on Button */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: skewX(-25deg);
+            animation: buttonShine 4s infinite;
+        }
+
+        @keyframes buttonShine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.5), 0 0 25px rgba(248, 181, 0, 0.6);
+            color: #111;
+        }
+
+        /* Reusable Keyframes for text */
+        @keyframes fadeUpText {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInRight {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .promo-content { padding: 10px 25px 30px; }
+            .promo-header h1 { font-size: 24px; }
+            .image-container { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ambient-bg"></div>
+
+<div class="promo-wrapper">
+    <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1000&auto=format&fit=crop" alt="Flight in the sky" class="promo-image">
+        <div class="image-overlay"></div>
+        <div class="promo-header">
+            <h1>Eid Al-Adha Mubarak</h1>
+        </div>
+    </div>
+
+    <div class="promo-content">
+        <p>Dear <strong>[Employee Name]</strong>,</p>
+        <p>As part of DOF's ongoing commitment to employee well-being and work-life balance, we are pleased to announce an exclusive flight discount for our staff and their families.</p>
+        <p>Through a new collaboration with several travel partners including FlyBetter UAE and GlobalSky, DOF employees are now eligible for up to <span class="gold-text">65% off</span> on selected international and domestic flights.</p>
+        
+        <div class="highlight-box">
+            <h3>Exclusive Offer Details</h3>
+            <ul>
+                <li>Up to <strong>30% off</strong> on flight tickets to a wide range of destinations.</li>
+                <li>Flexible travel dates to suit your winter vacation plans.</li>
+                <li>Special VIP perks such as additional baggage allowance.</li>
+            </ul>
+            <p style="margin-top: 15px; margin-bottom: 0; font-weight: 600; color: var(--gold-light);">Discount valid until: June 10th</p>
+        </div>
+
+        <div class="btn-container">
+            <a href="#" class="btn">Click Here to Redeem Now</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

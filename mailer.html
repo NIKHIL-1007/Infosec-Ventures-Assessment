@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Security Alert</title>
+  <style>
+    /* Modern CSS Variables */
+    :root {
+      --bg-dark: #09090b;
+      --bg-panel: rgba(24, 24, 27, 0.7);
+      --primary-red: #e11d48;
+      --primary-red-glow: rgba(225, 29, 72, 0.4);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    /* Animated Grid Background */
+    .bg-grid {
+      position: fixed;
+      top: -50%; left: -50%; width: 200vw; height: 200vh;
+      background-image: 
+        linear-gradient(var(--border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+      animation: gridMove 20s linear infinite;
+      z-index: -2;
+      opacity: 0.3;
+    }
+
+    @keyframes gridMove {
+      0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+      100% { transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px); }
+    }
+
+    /* Radial Glow behind the card */
+    .bg-glow {
+      position: fixed;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--primary-red-glow) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      animation: pulseGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    /* Main Container - Glassmorphism */
+    .alert-container {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--primary-red);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 550px;
+      padding: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 20px var(--primary-red-glow);
+      
+      /* Entrance Animation */
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+      animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardEntrance {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header & Icon */
+    .alert-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 20px;
+    }
+
+    .warning-icon {
+      width: 32px; height: 32px;
+      fill: none;
+      stroke: var(--primary-red);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: iconShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+      animation-delay: 1s;
+    }
+
+    @keyframes iconShake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+
+    .alert-header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 10px var(--primary-red-glow);
+    }
+
+    /* Body Typography */
+    .alert-content p {
+      line-height: 1.6;
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .alert-content strong {
+      color: var(--text-main);
+    }
+
+    h3 {
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Animated Guidelines List */
+    .guidelines-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 35px 0;
+    }
+
+    .guidelines-list li {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--primary-red);
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 0 6px 6px 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: default;
+      
+      /* Staggered Entrance */
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: slideInRight 0.5s forwards;
+    }
+
+    /* Hover effect for list items */
+    .guidelines-list li:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(5px) scale(1.02);
+      color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Delay logic for staggered animations */
+    .guidelines-list li:nth-child(1) { animation-delay: 0.4s; }
+    .guidelines-list li:nth-child(2) { animation-delay: 0.5s; }
+    .guidelines-list li:nth-child(3) { animation-delay: 0.6s; }
+    .guidelines-list li:nth-child(4) { animation-delay: 0.7s; }
+
+    @keyframes slideInRight {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Advanced Button with Shimmer Effect */
+    .btn-container {
+      text-align: right;
+    }
+
+    .btn-understand {
+      position: relative;
+      background-color: var(--primary-red);
+      color: #ffffff;
+      padding: 12px 30px;
+      font-size: 14px;
+      border: none;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 6px;
+      display: inline-block;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px var(--primary-red-glow);
+    }
+
+    /* Shimmer animation pseudo-element */
+    .btn-understand::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { left: 200%; }
+    }
+
+    .btn-understand:hover {
+      background-color: #be123c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(225, 29, 72, 0.6);
+    }
+
+    .btn-understand:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="alert-container">
+    <div class="alert-header">
+      <svg class="warning-icon" viewBox="0 0 24 24">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <h2>USB Connection Detected</h2>
+    </div>
+
+    <div class="alert-content">
+      <p>Hi <strong>{FIRST_NAME}</strong>,</p>
+      <p>You are receiving this alert because our telemetry system flagged multiple unauthorized USB storage device connections to your corporate workstation over the last quarter.</p>
+      
+      <h3>Safe USB Usage Guidelines</h3>
+      
+      <ul class="guidelines-list">
+        <li><strong>Only use</strong> IT-approved, hardware-encrypted USB drives.</li>
+        <li><strong>Avoid transferring</strong> customer or employee PII.</li>
+        <li><strong>Always scan</strong> devices via Sentinel before opening files.</li>
+        <li><strong>Never use</strong> personal USB devices on corporate machines.</li>
+      </ul>
+
+      <div class="btn-container">
+        <a href="#" class="btn-understand">ACKNOWLEDGE & PROCEED</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
